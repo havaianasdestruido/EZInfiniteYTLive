@@ -27,9 +27,9 @@ Only requires FFMPEG to be installed (on PATH, but i guess it does that by defau
 
 The primary project webpage is built with Jekyll and is published at:
 
-<https://havaianasdestruido.github.io/EZInfiniteYTLive/>
+<https://pato.is-a.dev/>
 
-Full codebase documentation (architecture, usage guide, API reference, configuration, CI/CD, and contributing guide) is available at [`/docs`](https://havaianasdestruido.github.io/EZInfiniteYTLive/docs/) and in the [`website/`](website) directory. GitHub Pages builds the Jekyll site first, then mounts the Docusaurus output under `/docs` so the two site generators do not compete for the root page.
+Full codebase documentation (architecture, usage guide, API reference, configuration, CI/CD, and contributing guide) is available at [`/docs`](https://pato.is-a.dev/docs/) and in the [`website/`](website) directory. GitHub Pages builds the Jekyll site first, then mounts the Docusaurus output under `/docs` so the two site generators do not compete for the root page.
 
 To run the documentation locally:
 

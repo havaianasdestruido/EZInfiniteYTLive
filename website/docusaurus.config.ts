@@ -14,15 +14,10 @@ const config: Config = {
     v4: true, // Improve compatibility with the upcoming Docusaurus v4
   },
 
-  // The Pages workflow publishes this Docusaurus build under
-  // https://havaianasdestruido.github.io/EZInfiniteYTLive/docs/.
-  // Keep local development at the root while retaining correct production
-  // asset and route URLs for the project site.
-  url: 'https://havaianasdestruido.github.io',
-  baseUrl:
-    process.env.DEPLOY_ENV === 'github-pages'
-      ? '/EZInfiniteYTLive/docs/'
-      : '/',
+  // The Pages workflow publishes the documentation below /docs on the
+  // project's custom domain. Keep local development at the root.
+  url: 'https://pato.is-a.dev',
+  baseUrl: process.env.DEPLOY_ENV === 'github-pages' ? '/docs/' : '/',
 
   // GitHub pages deployment config.
   organizationName: 'havaianasdestruido', // Usually your GitHub org/user name.
@@ -79,7 +74,7 @@ const config: Config = {
         {
           // Link back to the Jekyll landing page published at the repo root
           // (Docusaurus itself only serves the /docs subtree).
-          href: 'https://havaianasdestruido.github.io/EZInfiniteYTLive/',
+          href: 'https://pato.is-a.dev/',
           label: 'Home',
           position: 'left',
         },
