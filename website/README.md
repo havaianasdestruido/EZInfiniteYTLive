@@ -1,6 +1,6 @@
 # Documentation site
 
-The project homepage at the repository root is built with Jekyll. This directory contains the Docusaurus documentation site, which GitHub Pages publishes only under [`/docs`](https://havaianasdestruido.github.io/EZInfiniteYTLive/docs/).
+The project homepage at the repository root is built with Jekyll. This directory contains the Docusaurus documentation site, which GitHub Pages publishes only under [`/docs`](https://pato.is-a.dev/docs/).
 
 ## Installation
 
@@ -24,7 +24,7 @@ This command starts a local development server and opens up a browser window. Mo
 npm run build
 ```
 
-This command generates the documentation into the `build` directory and can be served using any static content host. The GitHub Pages workflow sets `DEPLOY_ENV=github-pages` so asset links point to `/EZInfiniteYTLive/docs/` before mounting this build at that path.
+This command generates the documentation into the `build` directory and can be served using any static content host. The GitHub Pages workflow sets `DEPLOY_ENV=github-pages` so asset links point to `/docs/` before mounting this build at that path.
 
 ## Deployment
 

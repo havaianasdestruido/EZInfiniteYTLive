@@ -1,7 +1,7 @@
 title: EZInfiniteYTLive
 description: Easy 24/7 looping RTMP livestreams, powered by FFmpeg.
-url: https://havaianasdestruido.github.io
-baseurl: /EZInfiniteYTLive
+url: https://pato.is-a.dev
+baseurl: ""
 
 # The repository root is the Jekyll site. The Docusaurus build is published
 # separately at /docs by .github/workflows/pages.yml.
