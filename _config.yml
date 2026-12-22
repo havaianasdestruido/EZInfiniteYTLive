@@ -1,10 +1,10 @@
 title: EZInfiniteYTLive
 description: Easy 24/7 looping RTMP livestreams, powered by FFmpeg.
 url: https://pato.is-a.dev
-baseurl: ""
+baseurl: /EZInfiniteYTLive
 
-# The repository root is the Jekyll site. The Docusaurus build is published
-# separately at /docs by .github/workflows/pages.yml.
+# The repository root is the Jekyll source. GitHub Pages mirrors its output
+# under /EZInfiniteYTLive and mounts Docusaurus at /EZInfiniteYTLive/docs.
 markdown: kramdown
 kramdown:
   input: GFM
