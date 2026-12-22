@@ -1,6 +1,6 @@
 # Documentation site
 
-The project homepage at the repository root is built with Jekyll. This directory contains the Docusaurus documentation site, which GitHub Pages publishes only under [`/docs`](https://pato.is-a.dev/docs/).
+The project homepage at the repository root is built with Jekyll. This directory contains the Docusaurus documentation site, which GitHub Pages publishes under [`/EZInfiniteYTLive/docs`](https://pato.is-a.dev/EZInfiniteYTLive/docs/).
 
 ## Installation
 
@@ -24,8 +24,8 @@ This command starts a local development server and opens up a browser window. Mo
 npm run build
 ```
 
-This command generates the documentation into the `build` directory and can be served using any static content host. The GitHub Pages workflow sets `DEPLOY_ENV=github-pages` so asset links point to `/docs/` before mounting this build at that path.
+This command generates the documentation into the `build` directory and can be served using any static content host. The GitHub Pages workflow sets `DEPLOY_ENV=github-pages` so asset links point to `/EZInfiniteYTLive/docs/` before mounting this build at that path.
 
 ## Deployment
 
-Deployment is handled by [`.github/workflows/pages.yml`](../.github/workflows/pages.yml). It builds the repository root with Jekyll, builds this site with Docusaurus, and publishes this `build` directory below `/docs`; no `docusaurus deploy` or `gh-pages` branch is needed.
+Deployment is handled by [`.github/workflows/pages.yml`](../.github/workflows/pages.yml). It builds the repository root with Jekyll, builds this site with Docusaurus, and publishes this `build` directory below `/EZInfiniteYTLive/docs`; no `docusaurus deploy` or `gh-pages` branch is needed.

@@ -32,8 +32,7 @@ jobs:
         working-directory: website
         run: npm ci
 
-      # Build Docusaurus with the project-site base URL. The complete build is
-      # copied into /docs after Jekyll has generated the primary site.
+      # Docusaurus is published under the repository path and /docs.
       - name: Build Docusaurus documentation
         working-directory: website
         env:
@@ -44,8 +43,8 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      # The repository root is the primary Jekyll site. website/ is excluded
-      # from _config.yml so Docusaurus cannot replace the root index page.
+      # Jekyll's output is mirrored below /EZInfiniteYTLive so canonical URLs
+      # retain the repository path on the custom domain.
       - name: Build the Jekyll site
         uses: actions/jekyll-build-pages@v1
         with:
@@ -53,17 +52,30 @@ jobs:
           destination: ./_site
 
       # actions/jekyll-build-pages runs in a Docker container as root, so
-      # ./_site is owned by root when the container exits. The runner user
-      # cannot write into it (the previous "mkdir _site/docs" step failed with
-      # "Permission denied" because of this), so restore ownership first.
+      # restore ownership before mirroring the output into the repo path.
       - name: Restore ownership of the Jekyll output
         run: sudo chown -R "$(id -u):$(id -g)" ./_site
 
-      - name: Publish Docusaurus only at /docs
+      - name: Publish site under /EZInfiniteYTLive
         run: |
-          rm -rf _site/docs
-          mkdir -p _site/docs
-          cp -R website/build/. _site/docs/
+          mkdir -p _site/EZInfiniteYTLive
+          find _site -mindepth 1 -maxdepth 1 ! -name CNAME ! -name EZInfiniteYTLive -exec mv -t _site/EZInfiniteYTLive {} +
+          mkdir -p _site/EZInfiniteYTLive/docs
+          cp -R website/build/. _site/EZInfiniteYTLive/docs/
+          cp _site/EZInfiniteYTLive/robots.txt _site/robots.txt
+          cat > _site/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="utf-8">
+              <link rel="canonical" href="https://pato.is-a.dev/EZInfiniteYTLive/">
+              <meta http-equiv="refresh" content="0; url=/EZInfiniteYTLive/">
+              <title>EZInfiniteYTLive</title>
+            </head>
+            <body><a href="/EZInfiniteYTLive/">Continue to EZInfiniteYTLive</a></body>
+          </html>
+          EOF
+          touch _site/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

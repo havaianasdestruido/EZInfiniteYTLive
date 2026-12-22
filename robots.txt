@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pato.is-a.dev/EZInfiniteYTLive/sitemap.xml
+Sitemap: https://pato.is-a.dev/EZInfiniteYTLive/docs/sitemap.xml
